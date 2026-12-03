@@ -2,20 +2,12 @@ import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import { attachCurrentUser } from './server/auth.ts';
-import { createApiRouter } from './server/routes.ts';
-import { getDb } from './server/store.ts';
+import { createApiApp } from './server/app.ts';
 
 const PORT = 3000;
 
 async function startServer() {
-  getDb(); // Initialize or load persistent store
-
-  const app = express();
-  app.use(express.json({ limit: '2mb' }));
-  app.use(attachCurrentUser);
-
-  app.use('/api', createApiRouter());
+  const app = createApiApp();
 
   const isProd = process.env.NODE_ENV === 'production';
 
