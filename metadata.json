@@ -1,0 +1,6 @@
+{
+  "name": "FreshFram — Nashik Local Produce Marketplace",
+  "description": "Direct-to-consumer hyperlocal farm-to-table marketplace connecting verified Nashik farmers with local customers for fresh produce and agricultural products.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

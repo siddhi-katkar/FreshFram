@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Operations Console — FreshFram</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bde1cab7224c45ba===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C97A16',
+        'success': '#1F5132',
+        'warning': '#8B5000',
+        'light-primary': '#023A1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F5132',
+        'light-on-primary-container': '#8EC39B',
+        'light-secondary': '#8B5000',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA542',
+        'light-on-secondary-container': '#6D3E00',
+        'light-tertiary': '#54202B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6F3641',
+        'light-on-tertiary-container': '#EEA1AE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-dim': '#D8DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'light-inverse-primary': '#9DD3AA',
+        'dark-primary': '#9DD3AA',
+        'dark-on-primary': '#01391C',
+        'dark-primary-container': '#1F5132',
+        'dark-on-primary-container': '#8EC39B',
+        'dark-secondary': '#FFB870',
+        'dark-on-secondary': '#4A2800',
+        'dark-secondary-container': '#CE7E1B',
+        'dark-on-secondary-container': '#1D0D00',
+        'dark-tertiary': '#FFB2BE',
+        'dark-on-tertiary': '#531F2A',
+        'dark-tertiary-container': '#6F3641',
+        'dark-on-tertiary-container': '#EEA1AE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#376847',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Bricolage Grotesque"', 'sans-serif'],
+        'label': ['"Bricolage Grotesque"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;600&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Admin Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../customer-browse/CustomerBrowse.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-light-on-surface leading-none">FreshFram</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Operations Console</span>
+            </div>
+          </a>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex items-center gap-gutter-md">
+          <a href="../customer-browse/CustomerBrowse.html" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Customer View</a>
+          <a href="../farmer-dashboard/FarmerDashboard.html" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Farmer Portal</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <div class="border-b border-light-outline-variant pb-gutter-md">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Nashik Pilot Operations &amp; Trust</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Review farmer onboarding applications, moderate listings, resolve support cases, and inspect audit events.</p>
+      </div>
+
+      <!-- Operational KPIs (FR-ADM-06) -->
+      <section aria-label="Operational metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Approved Farmers</span>
+          <span id="adm-approved-count" class="font-mono text-headline-md text-light-primary tabular-nums">18</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Target: 20 in pilot</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Pending Applications</span>
+          <span id="adm-pending-count" class="font-mono text-headline-md text-light-secondary tabular-nums">2</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Awaiting verification</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Active Listings</span>
+          <span class="font-mono text-headline-md text-light-on-surface tabular-nums">42</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">94% freshness rate</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Open Support Cases</span>
+          <span class="font-mono text-headline-md text-light-error tabular-nums">1</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Assigned to Nashik Ops</span>
+        </div>
+      </section>
+
+      <!-- Admin Section Tabs -->
+      <div class="flex flex-wrap items-center gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-adm-tab="farmers" class="adm-tab px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Farmer Applications</button>
+        <button type="button" role="tab" aria-selected="false" data-adm-tab="listings" class="adm-tab px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low">Listings Moderation</button>
+        <button type="button" role="tab" aria-selected="false" data-adm-tab="audit" class="adm-tab px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low">Audit Log</button>
+      </div>
+
+      <!-- Tab Panel 1: Farmer Applications (FR-FARM-03) -->
+      <section id="panel-farmers" class="adm-panel flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Farm / Seller</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Nashik Locality</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Primary Produce</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Status</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant text-right">Review Decision</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-3 font-body text-title-md text-light-on-surface">Jadhav Vegetable Growers</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant">Satpur • 5.0 km</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant">Tomatoes, brinjal, spinach</td>
+                <td class="px-gutter-md py-3">
+                  <span class="app-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">Pending Review</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="app-actions inline-flex items-center gap-gutter-sm">
+                    <button type="button" data-farm="Jadhav Vegetable Growers" class="approve-farm-btn px-3 py-1 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container">Approve</button>
+                    <button type="button" data-farm="Jadhav Vegetable Growers" class="reject-farm-btn px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-body text-label-md hover:bg-light-error-container">Reject</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-3 font-body text-title-md text-light-on-surface">Shinde Vineyard Collective</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant">Ozar Road • 11.2 km</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant">Thompson grapes, raisins</td>
+                <td class="px-gutter-md py-3">
+                  <span class="app-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">Pending Review</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="app-actions inline-flex items-center gap-gutter-sm">
+                    <button type="button" data-farm="Shinde Vineyard Collective" class="approve-farm-btn px-3 py-1 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container">Approve</button>
+                    <button type="button" data-farm="Shinde Vineyard Collective" class="reject-farm-btn px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-body text-label-md hover:bg-light-error-container">Reject</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab Panel 2: Listings Moderation (FR-LIST-06) -->
+      <section id="panel-listings" class="adm-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Listing</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Seller</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Moderation State</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-3 font-body text-title-md text-light-on-surface">Sonaka Seedless Grapes (₹95/kg)</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface-variant">Sonawane Orchards</td>
+                <td class="px-gutter-md py-3"><span class="mod-status inline-flex px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm">Visible</span></td>
+                <td class="px-gutter-md py-3 text-right">
+                  <button type="button" class="toggle-hide-btn px-3 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-body text-label-md hover:bg-light-error-container" data-hidden="false">Hide Listing</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab Panel 3: Audit Log (Section 18) -->
+      <section id="panel-audit" class="adm-panel hidden flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Timestamp (IST)</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Actor</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Action</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Reason / Note</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody" class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums">2026-12-03 08:15 IST</td>
+                <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface">ops.priya@freshfram</td>
+                <td class="px-gutter-md py-3 font-body text-label-md text-light-primary">Farmer Approved: Pawar Agro</td>
+                <td class="px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">Verified Nashik farm address &amp; ID</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-light-on-surface-variant">FreshFram Operations Console • Append-only audit logging active</p>
+        <a href="../customer-browse/CustomerBrowse.html" class="font-body text-label-md text-light-primary hover:underline">Back to Customer Marketplace</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.adm-tab');
+      const panels = document.querySelectorAll('.adm-panel');
+      const auditBody = document.getElementById('audit-tbody');
+      const approvedCountEl = document.getElementById('adm-approved-count');
+      const pendingCountEl = document.getElementById('adm-pending-count');
+      let approvedCount = 18;
+      let pendingCount = 2;
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-adm-tab');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.className = 'adm-tab px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg';
+            } else {
+              t.className = 'adm-tab px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low';
+            }
+          });
+          panels.forEach(function (p) {
+            if (p.id === 'panel-' + target) {
+              p.classList.remove('hidden');
+              p.classList.add('flex');
+            } else {
+              p.classList.add('hidden');
+              p.classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      function appendAudit(action, reason) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td class="px-gutter-md py-3 font-mono text-body-sm text-light-on-surface-variant tabular-nums">Just Now (IST)</td>' +
+          '<td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface">ops.admin@freshfram</td>' +
+          '<td class="px-gutter-md py-3 font-body text-label-md text-light-primary">' + action + '</td>' +
+          '<td class="px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">' + reason + '</td>';
+        auditBody.prepend(tr);
+      }
+
+      document.querySelectorAll('.approve-farm-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const farm = btn.getAttribute('data-farm');
+          const row = btn.closest('tr');
+          row.querySelector('.app-status').className = 'app-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm';
+          row.querySelector('.app-status').textContent = 'Approved';
+          row.querySelector('.app-actions').innerHTML = '<span class="font-body text-body-sm text-light-primary font-semibold">Approved &amp; logged</span>';
+          approvedCount++;
+          pendingCount = Math.max(0, pendingCount - 1);
+          approvedCountEl.textContent = String(approvedCount);
+          pendingCountEl.textContent = String(pendingCount);
+          appendAudit('Farmer Approved: ' + farm, 'Onboarding verification passed');
+        });
+      });
+
+      document.querySelectorAll('.reject-farm-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const farm = btn.getAttribute('data-farm');
+          const row = btn.closest('tr');
+          row.querySelector('.app-status').className = 'app-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm';
+          row.querySelector('.app-status').textContent = 'Rejected';
+          row.querySelector('.app-actions').innerHTML = '<span class="font-body text-body-sm text-light-on-surface-variant">Rejected &amp; logged</span>';
+          pendingCount = Math.max(0, pendingCount - 1);
+          pendingCountEl.textContent = String(pendingCount);
+          appendAudit('Farmer Rejected: ' + farm, 'Incomplete locality verification');
+        });
+      });
+
+      document.querySelectorAll('.toggle-hide-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          const status = row.querySelector('.mod-status');
+          const isHidden = btn.getAttribute('data-hidden') === 'true';
+          if (isHidden) {
+            btn.setAttribute('data-hidden', 'false');
+            btn.textContent = 'Hide Listing';
+            status.className = 'mod-status inline-flex px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm';
+            status.textContent = 'Visible';
+            appendAudit('Listing Restored: Sonaka Seedless Grapes', 'Verified fresh stock');
+          } else {
+            btn.setAttribute('data-hidden', 'true');
+            btn.textContent = 'Restore Listing';
+            status.className = 'mod-status inline-flex px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm';
+            status.textContent = 'Hidden';
+            appendAudit('Listing Hidden: Sonaka Seedless Grapes', 'Pending freshness confirmation');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

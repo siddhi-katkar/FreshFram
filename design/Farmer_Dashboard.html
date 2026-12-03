@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard — FreshFram Nashik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bde1cab7224c45ba===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C97A16',
+        'success': '#1F5132',
+        'warning': '#8B5000',
+        'light-primary': '#023A1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F5132',
+        'light-on-primary-container': '#8EC39B',
+        'light-secondary': '#8B5000',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA542',
+        'light-on-secondary-container': '#6D3E00',
+        'light-tertiary': '#54202B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6F3641',
+        'light-on-tertiary-container': '#EEA1AE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-dim': '#D8DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'light-inverse-primary': '#9DD3AA',
+        'dark-primary': '#9DD3AA',
+        'dark-on-primary': '#01391C',
+        'dark-primary-container': '#1F5132',
+        'dark-on-primary-container': '#8EC39B',
+        'dark-secondary': '#FFB870',
+        'dark-on-secondary': '#4A2800',
+        'dark-secondary-container': '#CE7E1B',
+        'dark-on-secondary-container': '#1D0D00',
+        'dark-tertiary': '#FFB2BE',
+        'dark-on-tertiary': '#531F2A',
+        'dark-tertiary-container': '#6F3641',
+        'dark-on-tertiary-container': '#EEA1AE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#376847',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Bricolage Grotesque"', 'sans-serif'],
+        'label': ['"Bricolage Grotesque"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;600&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Farmer App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../customer-browse/CustomerBrowse.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">agriculture</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-light-on-surface leading-none">FreshFram</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Farmer Portal</span>
+            </div>
+          </a>
+          <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            <span>Approved Seller: Deshmukh Krishi</span>
+          </span>
+        </div>
+
+        <nav aria-label="Farmer navigation" class="flex items-center gap-gutter-md">
+          <a href="#" aria-current="page" class="font-body text-label-lg text-light-primary border-b-2 border-light-primary py-1">Dashboard</a>
+          <a href="../listing-editor/ListingEditor.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1">Listing Editor</a>
+          <a href="../customer-browse/CustomerBrowse.html" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Customer View</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Top Action & Summary Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Deshmukh Krishi Farm — Panchavati</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Manage incoming customer purchase requests and keep today’s harvest stock current.</p>
+        </div>
+        <a href="../listing-editor/ListingEditor.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Create New Listing</span>
+        </a>
+      </div>
+
+      <!-- Glanceable Farmer Metrics -->
+      <section aria-label="Selling metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Pending Requests</span>
+          <span id="metric-pending" class="font-mono text-headline-md text-light-secondary tabular-nums">2</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Awaiting your response</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Active Listings</span>
+          <span class="font-mono text-headline-md text-light-primary tabular-nums">5</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">1 paused (Bhindi)</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Fulfilled This Week</span>
+          <span class="font-mono text-headline-md text-light-on-surface tabular-nums">14</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Nashik local orders</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Listing Freshness</span>
+          <span class="font-mono text-headline-md text-light-primary tabular-nums">100%</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Confirmed within 24h</span>
+        </div>
+      </section>
+
+      <!-- Incoming Purchase Requests Queue (FR-ORD-03) -->
+      <section aria-labelledby="incoming-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="incoming-heading" class="font-headline text-headline-md text-light-on-surface">Incoming Purchase Requests</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Respond promptly so buyers know pickup or drop times</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <!-- Incoming Request 1 -->
+          <article class="incoming-req-card bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums">#FF-2051</span>
+                  <span class="req-status-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                    <span>Pending Action</span>
+                  </span>
+                </div>
+                <h3 class="font-body text-title-lg text-light-on-surface mt-1">Fresh Methi Bunches — 4 bunches</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Customer: Anjali Kulkarni • Gangapur Road • 08:40 AM IST</p>
+              </div>
+              <span class="font-mono text-title-lg text-light-on-surface tabular-nums">₹100</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+              Customer note: “Evening farm pickup around 5:30 PM if available.”
+            </p>
+            <div class="req-actions flex items-center gap-gutter-sm">
+              <button type="button" class="accept-req-btn flex-1 px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+                Accept &amp; Confirm Pickup
+              </button>
+              <button type="button" class="decline-req-btn px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-body text-label-lg hover:bg-light-error-container">
+                Decline
+              </button>
+            </div>
+          </article>
+
+          <!-- Incoming Request 2 -->
+          <article class="incoming-req-card bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-label-md text-light-on-surface-variant tabular-nums">#FF-2048</span>
+                  <span class="req-status-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                    <span>Pending Action</span>
+                  </span>
+                </div>
+                <h3 class="font-body text-title-lg text-light-on-surface mt-1">Fresh Methi Bunches — 3 bunches</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Customer: Rohan Joshi • Panchavati • 07:55 AM IST</p>
+              </div>
+              <span class="font-mono text-title-lg text-light-on-surface tabular-nums">₹75</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-sm">
+              Customer note: “Can collect from Panchavati shed before noon.”
+            </p>
+            <div class="req-actions flex items-center gap-gutter-sm">
+              <button type="button" class="accept-req-btn flex-1 px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+                Accept &amp; Confirm Pickup
+              </button>
+              <button type="button" class="decline-req-btn px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-body text-label-lg hover:bg-light-error-container">
+                Decline
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- My Listings Ledger Table (FR-LIST-02) -->
+      <section aria-labelledby="listings-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="listings-heading" class="font-headline text-headline-md text-light-on-surface">My Produce Listings</h2>
+          <a href="../listing-editor/ListingEditor.html" class="font-body text-label-md text-light-primary hover:underline">+ Add Listing</a>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Produce</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Price / Unit</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Stock</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Status</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant">Freshness</th>
+                <th class="px-gutter-md py-3 font-body text-label-md text-light-on-surface-variant text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-3 font-body text-title-md text-light-on-surface">Fresh Methi Bunches</td>
+                <td class="px-gutter-md py-3 font-mono text-body-md text-light-on-surface tabular-nums">₹25 / bunch</td>
+                <td class="px-gutter-md py-3 font-mono text-body-md text-light-on-surface tabular-nums">7 bunches</td>
+                <td class="px-gutter-md py-3">
+                  <span class="listing-status-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">Low Stock</span>
+                </td>
+                <td class="listing-freshness px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">Today, 06:30 AM IST</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="confirm-fresh-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-primary font-body text-label-sm hover:bg-light-surface-variant">Confirm Fresh</button>
+                    <button type="button" class="toggle-pause-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low" data-paused="false">Pause</button>
+                    <a href="../listing-editor/ListingEditor.html" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low">Edit</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-3 font-body text-title-md text-light-on-surface">Tender Green Bhindi</td>
+                <td class="px-gutter-md py-3 font-mono text-body-md text-light-on-surface tabular-nums">₹55 / kg</td>
+                <td class="px-gutter-md py-3 font-mono text-body-md text-light-on-surface tabular-nums">0 kg</td>
+                <td class="px-gutter-md py-3">
+                  <span class="listing-status-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm">Paused</span>
+                </td>
+                <td class="listing-freshness px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">Yesterday, 06:00 PM IST</td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="confirm-fresh-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-primary font-body text-label-sm hover:bg-light-surface-variant">Confirm Fresh</button>
+                    <button type="button" class="toggle-pause-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-primary-container" data-paused="true">Resume</button>
+                    <a href="../listing-editor/ListingEditor.html" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low">Edit</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          FreshFram Farmer Portal • Approved Nashik Growers
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../customer-browse/CustomerBrowse.html" class="font-body text-label-md text-light-primary hover:underline">Customer Marketplace</a>
+          <a href="../admin-operations/AdminOperations.html" class="font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface">Operations Console</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let pendingCount = 2;
+      const pendingEl = document.getElementById('metric-pending');
+
+      document.querySelectorAll('.accept-req-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.incoming-req-card');
+          const badge = card.querySelector('.req-status-badge');
+          const actions = card.querySelector('.req-actions');
+          badge.className = 'req-status-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm';
+          badge.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span><span>Confirmed</span>';
+          actions.innerHTML = '<span class="font-body text-body-sm text-light-primary font-semibold">Fulfilment instructions sent to customer.</span>';
+          pendingCount = Math.max(0, pendingCount - 1);
+          pendingEl.textContent = String(pendingCount);
+        });
+      });
+
+      document.querySelectorAll('.decline-req-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.incoming-req-card');
+          const badge = card.querySelector('.req-status-badge');
+          const actions = card.querySelector('.req-actions');
+          badge.className = 'req-status-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm';
+          badge.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">cancel</span><span>Declined</span>';
+          actions.innerHTML = '<span class="font-body text-body-sm text-light-on-surface-variant">Declined • Customer notified.</span>';
+          pendingCount = Math.max(0, pendingCount - 1);
+          pendingEl.textContent = String(pendingCount);
+        });
+      });
+
+      document.querySelectorAll('.confirm-fresh-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          row.querySelector('.listing-freshness').textContent = 'Confirmed Just Now (IST)';
+          btn.textContent = 'Confirmed';
+        });
+      });
+
+      document.querySelectorAll('.toggle-pause-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          const pill = row.querySelector('.listing-status-pill');
+          const isPaused = btn.getAttribute('data-paused') === 'true';
+          if (isPaused) {
+            btn.setAttribute('data-paused', 'false');
+            btn.textContent = 'Pause';
+            btn.className = 'toggle-pause-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low';
+            pill.className = 'listing-status-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm';
+            pill.textContent = 'Available';
+          } else {
+            btn.setAttribute('data-paused', 'true');
+            btn.textContent = 'Resume';
+            btn.className = 'toggle-pause-btn px-2.5 py-1 rounded border border-light-outline-variant bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-primary-container';
+            pill.className = 'listing-status-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm';
+            pill.textContent = 'Paused';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

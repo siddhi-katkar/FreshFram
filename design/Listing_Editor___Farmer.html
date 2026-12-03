@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing Editor — FreshFram Farmer Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bde1cab7224c45ba===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C97A16',
+        'success': '#1F5132',
+        'warning': '#8B5000',
+        'light-primary': '#023A1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F5132',
+        'light-on-primary-container': '#8EC39B',
+        'light-secondary': '#8B5000',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA542',
+        'light-on-secondary-container': '#6D3E00',
+        'light-tertiary': '#54202B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6F3641',
+        'light-on-tertiary-container': '#EEA1AE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-dim': '#D8DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DDE5DB',
+        'light-on-surface-variant': '#414942',
+        'light-outline': '#717971',
+        'light-outline-variant': '#C1C9BF',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'light-inverse-primary': '#9DD3AA',
+        'dark-primary': '#9DD3AA',
+        'dark-on-primary': '#01391C',
+        'dark-primary-container': '#1F5132',
+        'dark-on-primary-container': '#8EC39B',
+        'dark-secondary': '#FFB870',
+        'dark-on-secondary': '#4A2800',
+        'dark-secondary-container': '#CE7E1B',
+        'dark-on-secondary-container': '#1D0D00',
+        'dark-tertiary': '#FFB2BE',
+        'dark-on-tertiary': '#531F2A',
+        'dark-tertiary-container': '#6F3641',
+        'dark-on-tertiary-container': '#EEA1AE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#414942',
+        'dark-on-surface-variant': '#C1C9BF',
+        'dark-outline': '#8B938A',
+        'dark-outline-variant': '#414942',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#376847',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Bricolage Grotesque"', 'sans-serif'],
+        'label': ['"Bricolage Grotesque"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;600&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Farmer App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../farmer-dashboard/FarmerDashboard.html" class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">agriculture</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-light-on-surface leading-none">FreshFram</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Farmer Portal</span>
+            </div>
+          </a>
+          <a href="../farmer-dashboard/FarmerDashboard.html" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-body text-label-md hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+
+        <nav aria-label="Farmer navigation" class="flex items-center gap-gutter-md">
+          <a href="../farmer-dashboard/FarmerDashboard.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1">Dashboard</a>
+          <a href="#" aria-current="page" class="font-body text-label-lg text-light-primary border-b-2 border-light-primary py-1">Listing Editor</a>
+          <a href="../customer-browse/CustomerBrowse.html" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Customer View</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <div class="border-b border-light-outline-variant pb-gutter-md">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Create or Edit Produce Listing</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Set INR price, unit basis, and live harvest quantity. Published listings appear immediately to Nashik buyers.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Form Column -->
+        <form id="listing-editor-form" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs sm:col-span-2">
+              <label for="prod-name" class="font-body text-label-md text-light-on-surface">Product Name</label>
+              <input id="prod-name" type="text" value="Fresh Methi Bunches" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-cat" class="font-body text-label-md text-light-on-surface">Category</label>
+              <select id="prod-cat" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Leafy Greens" selected>Leafy Greens</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Grains">Grains</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-status" class="font-body text-label-md text-light-on-surface">Availability Status</label>
+              <select id="prod-status" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Available" selected>Available</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Paused">Paused</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-price" class="font-body text-label-md text-light-on-surface">Price (INR ₹)</label>
+              <input id="prod-price" type="number" min="1" value="25" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-unit" class="font-body text-label-md text-light-on-surface">Unit Basis</label>
+              <select id="prod-unit" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="bunch" selected>per bunch</option>
+                <option value="kg">per kg</option>
+                <option value="dozen">per dozen</option>
+                <option value="crate">per crate</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-qty" class="font-body text-label-md text-light-on-surface">Available Quantity</label>
+              <input id="prod-qty" type="number" min="0" value="18" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-fulfil" class="font-body text-label-md text-light-on-surface">Fulfilment Note</label>
+              <input id="prod-fulfil" type="text" value="Farm pickup or local drop" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <button id="save-draft-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+              Save Draft
+            </button>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="../farmer-dashboard/FarmerDashboard.html" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-low">
+                Cancel
+              </a>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Publish Listing</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="editor-feedback" class="hidden rounded border border-light-primary bg-light-surface-variant p-gutter-md font-body text-body-md text-light-primary font-semibold">
+            Listing published to Nashik marketplace.
+          </div>
+        </form>
+
+        <!-- Live Preview Column -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Customer Card Preview</h2>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between max-w-sm">
+            <div>
+              <div class="aspect-[4/3] w-full bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0IgjuM3rbOynaoCEB0P_GcFcDO1_lrej1uQmYXHl8zYIj0rzcRTseCHVmmvNQeazQ235J3vqHl9vQ5zF3gxZiW7rjf026LrHVuPPs4UFanfoZjkn9auuDrw3n-5UVEBYLeeTdBnCaVizZmlWhLR9ofAGMrIZ0x8OV_aMSyVJBhoFDleF-nI4nE2PwyNSsDdeNjOwVq6qr1YmqcKUdKZlDOmFvtf6h7JcgEccLhgOW79Ag3pUM" alt="Produce preview" class="w-full h-full object-cover" data-stitch-original-src="047e460f20755acb===../../images/fresh_methi.jpg">
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Deshmukh Krishi • Panchavati</p>
+                    <span id="prev-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-body text-label-sm shrink-0">Available</span>
+                  </div>
+                  <h3 id="prev-name" class="font-body text-title-md text-light-on-surface">Fresh Methi Bunches</h3>
+                </header>
+                <div class="flex items-baseline justify-between pt-1.5 border-t border-light-surface-container">
+                  <span id="prev-price" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹25 / bunch</span>
+                  <span id="prev-qty" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 bunches left</span>
+                </div>
+                <p id="prev-fulfil" class="font-body text-body-sm text-light-on-surface-variant">Updated Just Now • Farm pickup or local drop</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md">
+              <div class="w-full text-center px-3 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg">
+                Request Produce
+              </div>
+            </footer>
+          </article>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-light-on-surface-variant">FreshFram Farmer Portal • Listing Editor</p>
+        <a href="../farmer-dashboard/FarmerDashboard.html" class="font-body text-label-md text-light-primary hover:underline">Return to Farmer Dashboard</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const nameInput = document.getElementById('prod-name');
+      const statusInput = document.getElementById('prod-status');
+      const priceInput = document.getElementById('prod-price');
+      const unitInput = document.getElementById('prod-unit');
+      const qtyInput = document.getElementById('prod-qty');
+      const fulfilInput = document.getElementById('prod-fulfil');
+
+      const prevName = document.getElementById('prev-name');
+      const prevBadge = document.getElementById('prev-badge');
+      const prevPrice = document.getElementById('prev-price');
+      const prevQty = document.getElementById('prev-qty');
+      const prevFulfil = document.getElementById('prev-fulfil');
+
+      function syncPreview() {
+        prevName.textContent = nameInput.value || 'Produce Name';
+        prevBadge.textContent = statusInput.value;
+        prevPrice.textContent = '₹' + (priceInput.value || '0') + ' / ' + unitInput.value;
+        prevQty.textContent = (qtyInput.value || '0') + ' ' + unitInput.value + ' left';
+        prevFulfil.textContent = 'Updated Just Now • ' + (fulfilInput.value || 'Pickup');
+      }
+
+      [nameInput, statusInput, priceInput, unitInput, qtyInput, fulfilInput].forEach(function (el) {
+        el.addEventListener('input', syncPreview);
+        el.addEventListener('change', syncPreview);
+      });
+
+      const form = document.getElementById('listing-editor-form');
+      const feedback = document.getElementById('editor-feedback');
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+
+      saveDraftBtn.addEventListener('click', function () {
+        feedback.textContent = 'Draft saved locally. Publish when ready for Nashik buyers.';
+        feedback.classList.remove('hidden');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        feedback.textContent = 'Listing published to Nashik marketplace.';
+        feedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
