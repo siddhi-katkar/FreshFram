@@ -26,7 +26,8 @@
 ## Important Constraints
 - Initial geography: Nashik, Maharashtra; currency: INR; timezone: `Asia/Kolkata` (IST).
 - Vercel `/var/task` is read-only; `/tmp` JSON persistence is ephemeral across cold starts until MongoDB is provisioned.
-- Use `.ts` extensions in relative imports inside `server/` and `api/` for Node 24 native TS + `tsc` + `esbuild` compatibility.
+- Use `.ts` extensions in relative imports inside `server/` and `api/` for Node 24 native TS + `tsc` (`rewriteRelativeImportExtensions: true`) + `esbuild` compatibility.
+- Keep `vite/client` scoped to `src/vite-env.d.ts` (not root `tsconfig.json` `types`) so Vercel's serverless TypeScript transpiler does not fail with `TS2688`.
 
 ## Known Issues
 - External providers (MongoDB Atlas, SMS/OTP provider, Object Storage, Payment Gateway) are not provisioned; see `docs/TODO.md`.

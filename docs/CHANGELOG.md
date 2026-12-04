@@ -7,6 +7,7 @@
 - Added centralized error handling (`AppError`, `errorHandler`, `notFoundHandler`), structured logging, security headers, sliding-window rate limiter, input validators, analytics event recording, and audit logging on order transitions.
 - Added `.env.example` and automated unit + integration test suite under `tests/`.
 - Added configurable CORS allowlist middleware (`ALLOWED_ORIGINS`), `docs/MEMORY.md`, and `503 SERVICE_UNAVAILABLE` handling when `ENABLE_DEMO_AUTH=false` on OTP login.
+- Fixed Vercel TypeScript 7.0.2 transpilation error `TS2688` (`vite/client` missing in serverless build) by updating `tsconfig.json` (`types: ["node"]`, `rootDir`, `rewriteRelativeImportExtensions`), adding `src/vite-env.d.ts`, and adding `api/tsconfig.json`.
 
 ### Changed
 - Refactored `server/routes.ts` monolith into domain services, controllers, and routers while preserving exact `/api/*` compatibility for `src/api.ts`.
