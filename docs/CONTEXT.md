@@ -1,0 +1,22 @@
+# Project Context — FreshFram
+
+- **Project Name**: FreshFram (Nashik Local Produce Marketplace)
+- **Project Purpose**: Two-sided hyperlocal marketplace connecting verified Nashik farmers directly with local customers for fresh fruits, vegetables, leafy greens, and grains using a request-and-confirm workflow.
+- **Target Users**:
+  - `guest` — unauthenticated visitors browsing approved public listings
+  - `customer` — Nashik residents browsing produce and submitting purchase requests
+  - `farmer` — local growers (`pending`, `approved`, `rejected`, `suspended`) managing listings and incoming requests
+  - `admin` — FreshFram Operations staff reviewing farmer applications, moderating listings, resolving support cases, and inspecting audit logs
+- **Core Modules**: Auth/RBAC, Farmer Onboarding & Approval, Produce Catalog & Availability, Customer Discovery, Purchase Request Lifecycle, Support Cases, Operations Admin, Audit & Analytics.
+- **Technology Stack**: React 19 + TypeScript + Vite (frontend), Node.js 24 + Express 4 + TypeScript (backend modular monolith), Vercel Serverless (`api/index.ts`) + local `tsx`/`node` (`server.ts`).
+- **Backend Architecture**: Modular monolith under `server/` (`config`, `constants`, `middlewares`, `validators`, `repositories`, `services`, `controllers`, `routes`, `utils`), deployed via `server.ts` locally and `api/index.ts` on Vercel.
+- **Database**: Repository-abstracted persistence (`MarketplaceRepository`) currently backed by JSON store (`data/freshfram-db.json` locally; `/tmp/freshfram-data/freshfram-db.json` on Vercel) with target production schema designed for MongoDB (`2dsphere` geospatial + atomic conditional stock updates per Architecture v1.0).
+- **Authentication Strategy**: OTP / pilot demo sign-in issuing HMAC-SHA256 signed stateless session tokens via `HttpOnly` `SameSite=Lax` cookie (`freshfram_sid`) and `x-freshfram-token` header with explicit server-side revocation on logout.
+- **Authorization Strategy**: Server-side RBAC (`requireRole`) + approved-farmer gate + strict resource ownership isolation (`farmerId` and `customerId` derived exclusively from authenticated session).
+- **Important Integrations**: None active in MVP; OTP/SMS, Maps/Geocoding, Object Storage, Analytics sink, Error Monitoring, and Payment Gateway remain conditional/unselected per PRD §16.
+- **Current Implementation Status**: Refactoring initial monolithic `server/routes.ts` into a modular, validated, rate-limited, tested production-oriented backend.
+- **Current Development Phase**: Phase 1 — Local Marketplace MVP (Nashik Pilot).
+- **Important Constraints**:
+  - Initial geography bounded to Nashik, Maharashtra; currency INR (`₹`); timezone `Asia/Kolkata` (IST).
+  - No online payment, commission, or delivery fleet logic (explicitly out of MVP scope per PRD §4.3 & §9.8).
+  - Frontend `src/api.ts` expects `/api/*` paths and `{ error }` on error responses; API compatibility must be preserved.

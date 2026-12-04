@@ -1,42 +1,15 @@
 import fs from 'fs';
-import os from 'os';
 import path from 'path';
+import { getEnv } from './config/env.ts';
+import { logger } from './config/logger.ts';
+import { formatIstShort, formatIstTimestamp } from './utils/time.ts';
 import type { MarketplaceDatabase } from './types.ts';
 
-const DATA_DIR = process.env.VERCEL
-  ? path.join(os.tmpdir(), 'freshfram-data')
-  : path.resolve(process.cwd(), 'data');
-const DB_PATH = path.join(DATA_DIR, 'freshfram-db.json');
+export { formatIstShort, formatIstTimestamp };
 
-export function formatIstTimestamp(date = new Date()): string {
-  try {
-    const formatted = new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).format(date);
-    return `${formatted} IST`;
-  } catch {
-    return `${date.toISOString().slice(0, 16).replace('T', ' ')} IST`;
-  }
-}
-
-export function formatIstShort(date = new Date()): string {
-  try {
-    const formatted = new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true,
-    }).format(date);
-    return `Today, ${formatted.toUpperCase()} IST`;
-  } catch {
-    return 'Today, Just Now IST';
-  }
+function getDbPaths(): { dataDir: string; dbPath: string } {
+  const dataDir = getEnv().dataDir;
+  return { dataDir, dbPath: path.join(dataDir, 'freshfram-db.json') };
 }
 
 function createInitialSeed(): MarketplaceDatabase {
@@ -615,37 +588,53 @@ function createInitialSeed(): MarketplaceDatabase {
 }
 
 let memoryDb: MarketplaceDatabase | null = null;
+let loadedDbPath: string | null = null;
+
+/** Clears cached DB state (used when switching data directory in tests). */
+export function resetDbCache(): void {
+  memoryDb = null;
+  loadedDbPath = null;
+}
 
 export function getDb(): MarketplaceDatabase {
-  if (memoryDb) return memoryDb;
+  const { dataDir, dbPath } = getDbPaths();
+  if (memoryDb && loadedDbPath === dbPath) return memoryDb;
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
     }
-    if (fs.existsSync(DB_PATH)) {
-      const raw = fs.readFileSync(DB_PATH, 'utf-8');
+    if (fs.existsSync(dbPath)) {
+      const raw = fs.readFileSync(dbPath, 'utf-8');
       memoryDb = JSON.parse(raw) as MarketplaceDatabase;
+      loadedDbPath = dbPath;
       return memoryDb;
     }
   } catch (err) {
-    console.warn('Could not load persisted DB, using seed:', err);
+    logger.warn('Could not load persisted DB, using seed', {
+      error: err instanceof Error ? err.message : String(err),
+    });
   }
   memoryDb = createInitialSeed();
+  loadedDbPath = dbPath;
   saveDb(memoryDb);
   return memoryDb;
 }
 
 export function saveDb(db: MarketplaceDatabase): void {
+  const { dataDir, dbPath } = getDbPaths();
   memoryDb = db;
+  loadedDbPath = dbPath;
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
     }
-    const tmpPath = `${DB_PATH}.tmp`;
+    const tmpPath = `${dbPath}.tmp`;
     fs.writeFileSync(tmpPath, JSON.stringify(db, null, 2), 'utf-8');
-    fs.renameSync(tmpPath, DB_PATH);
+    fs.renameSync(tmpPath, dbPath);
   } catch (err) {
-    console.warn('Failed to persist DB to disk:', err);
+    logger.warn('Failed to persist DB to disk', {
+      error: err instanceof Error ? err.message : String(err),
+    });
   }
 }
 

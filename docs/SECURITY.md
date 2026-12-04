@@ -1,0 +1,22 @@
+# Security Architecture — FreshFram
+
+- **Authentication**:
+  - Tokens signed with HMAC-SHA256 (`SESSION_SECRET` env var; dev fallback used only outside strict production unless configured).
+  - Delivered via `HttpOnly`, `SameSite=Lax` cookie (`freshfram_sid`, `Secure=true` on Vercel HTTPS) and `x-freshfram-token` header.
+  - Explicit logout adds token to server-side revocation set and clears cookie.
+  - Demo switching (`/api/auth/switch-demo`) and auto-session (`/api/auth/me` fallback) are gated by `ENABLE_DEMO_AUTH`.
+  - OTP login checks configured OTP / pilot verification with rate limiting.
+- **Authorization**:
+  - `requireRole(allowedRoles)` enforces server-side RBAC on every protected endpoint (`401` unauthenticated, `403` suspended or wrong role).
+  - `requireApprovedFarmer` enforces `farmer.approvalStatus === 'approved'` before listing mutations or order decisions.
+  - Resource ownership checks verify `listing.farmerId === user.farmerId`, `request.farmerId === user.farmerId`, or `request.customerId === user.id`. Client-supplied `userId` / `farmerId` are never trusted.
+- **Input & URL Validation**:
+  - Strict validation on types, enums, string lengths, positive numbers, and safe `imageUrl` schemes (`https://`, `http://`, or `/`) to block `javascript:` XSS payloads.
+- **Rate Limiting**:
+  - Sliding-window IP rate limiter protects auth endpoints (`/api/auth/login`, `/api/auth/register-*`, `/api/auth/switch-demo`), request submissions (`POST /api/requests`), and support creation (`POST /api/support`) returning `429 Too Many Requests`.
+- **HTTP Security Headers**:
+  - Sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-XSS-Protection: 0`, and removes `X-Powered-By`.
+- **Secrets & Error Leakage**:
+  - No secrets committed to source control; `.env*` gitignored except `.env.example`.
+  - Stack traces and internal error details are never sent in production HTTP responses.
+  - Structured logger redacts tokens, cookies, OTPs, and sensitive headers.
