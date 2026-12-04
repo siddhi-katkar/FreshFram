@@ -596,6 +596,14 @@ export function resetDbCache(): void {
   loadedDbPath = null;
 }
 
+/** Resets and writes the initial Nashik pilot seed data to disk. */
+export function seedDatabase(): { dbPath: string; db: MarketplaceDatabase } {
+  const { dbPath } = getDbPaths();
+  const db = createInitialSeed();
+  saveDb(db);
+  return { dbPath, db };
+}
+
 export function getDb(): MarketplaceDatabase {
   const { dataDir, dbPath } = getDbPaths();
   if (memoryDb && loadedDbPath === dbPath) return memoryDb;
